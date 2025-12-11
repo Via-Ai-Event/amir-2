@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIPS PLUMPER | SAMUEL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Heebo:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --orange: #E86A33;
+            --cream: #F9F6F1;
+            --dark: #1A1A1A;
+            --gold: #C4A574;
+            --light-gray: #F5F5F5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Heebo', sans-serif;
+            background: #FFFFFF;
+            color: var(--dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        .english-font {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: linear-gradient(135deg, var(--cream) 0%, #FFFFFF 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 200%;
+            background: radial-gradient(ellipse, rgba(232, 106, 51, 0.03) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px;
+            z-index: 2;
+        }
+
+        .brand-tag {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 14px;
+            letter-spacing: 4px;
+            color: var(--orange);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(42px, 5vw, 64px);
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .hero-title span {
+            display: block;
+            color: var(--orange);
+            font-weight: 500;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            font-weight: 300;
+            color: #666;
+            max-width: 450px;
+            margin-bottom: 40px;
+        }
+
+        .hero-subtitle strong {
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .price-tag {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 30px;
+        }
+
+        .price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .price-note {
+            font-size: 14px;
+            color: #999;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--orange);
+            color: white;
+            padding: 18px 40px;
+            font-size: 16px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(232, 106, 51, 0.3);
+        }
+
+        .cta-button svg {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.3s;
+        }
+
+        .cta-button:hover svg {
+            transform: translateX(-5px);
+        }
+
+        .hero-image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 40px;
+        }
+
+        .hero-image img {
+            max-height: 80vh;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 30px 60px rgba(0,0,0,0.1));
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Benefits Section */
+        .benefits {
+            padding: 120px 80px;
+            background: #FFFFFF;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-tag {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 14px;
+            letter-spacing: 4px;
+            color: var(--orange);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 400;
+            color: var(--dark);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .benefit-card {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--cream);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .benefit-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: var(--orange);
+            transition: width 0.4s;
+        }
+
+        .benefit-card:hover::after {
+            width: 60%;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+        }
+
+        .benefit-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 50%;
+            color: var(--orange);
+            box-shadow: 0 4px 20px rgba(232, 106, 51, 0.15);
+        }
+
+        .benefit-icon svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .benefit-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .benefit-desc {
+            font-size: 14px;
+            color: #888;
+            font-weight: 300;
+        }
+
+        /* Product Gallery */
+        .gallery {
+            padding: 100px 0;
+            background: var(--light-gray);
+            overflow: hidden;
+        }
+
+        .gallery-track {
+            display: flex;
+            gap: 30px;
+            animation: scroll 30s linear infinite;
+            width: max-content;
+        }
+
+        .gallery-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .gallery-item {
+            width: 350px;
+            height: 350px;
+            flex-shrink: 0;
+            overflow: hidden;
+            background: white;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Ingredients Section */
+        .ingredients {
+            padding: 120px 80px;
+            background: white;
+        }
+
+        .ingredients-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .ingredients-content h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(32px, 3vw, 42px);
+            font-weight: 400;
+            margin-bottom: 30px;
+            color: var(--dark);
+        }
+
+        .ingredients-content p {
+            font-size: 17px;
+            color: #666;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .ingredient-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .ingredient-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: var(--cream);
+            font-size: 14px;
+            color: var(--dark);
+            transition: all 0.3s;
+        }
+
+        .ingredient-tag:hover {
+            background: var(--orange);
+            color: white;
+        }
+
+        .ingredient-tag svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .ingredients-visual {
+            position: relative;
+        }
+
+        .ingredients-visual img {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            display: block;
+            filter: drop-shadow(0 30px 60px rgba(0,0,0,0.12));
+        }
+
+        /* How to Use */
+        .how-to-use {
+            padding: 120px 80px;
+            background: var(--dark);
+            color: white;
+        }
+
+        .how-to-use .section-tag {
+            color: var(--gold);
+        }
+
+        .how-to-use .section-title {
+            color: white;
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .step {
+            text-align: center;
+            max-width: 280px;
+            position: relative;
+        }
+
+        .step-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 80px;
+            font-weight: 300;
+            color: rgba(255,255,255,0.1);
+            line-height: 1;
+            margin-bottom: -20px;
+        }
+
+        .step-content {
+            background: rgba(255,255,255,0.05);
+            padding: 40px 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .step-icon {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            color: var(--gold);
+        }
+
+        .step-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .step-title {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .step-desc {
+            font-size: 15px;
+            color: rgba(255,255,255,0.7);
+            font-weight: 300;
+        }
+
+        /* Target Audience */
+        .audience {
+            padding: 120px 80px;
+            background: linear-gradient(135deg, var(--cream) 0%, #FFFFFF 100%);
+        }
+
+        .audience-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .audience-content h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(28px, 3vw, 38px);
+            font-weight: 400;
+            color: var(--dark);
+            margin-bottom: 40px;
+        }
+
+        .audience-features {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .audience-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 17px;
+            color: #555;
+        }
+
+        .check-circle {
+            width: 32px;
+            height: 32px;
+            background: var(--orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .check-circle svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* CTA Section */
+        .final-cta {
+            padding: 100px 80px;
+            background: var(--orange);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .final-cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .final-cta h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 400;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .final-cta p {
+            font-size: 18px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 40px;
+        }
+
+        .cta-button-light {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            color: var(--orange);
+            padding: 18px 50px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s;
+        }
+
+        .cta-button-light:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 80px;
+            background: var(--dark);
+            text-align: center;
+        }
+
+        .footer-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+            font-size: 13px;
+        }
+
+        .footer-badge svg {
+            width: 18px;
+            height: 18px;
+            color: var(--gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .benefits-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 968px) {
+            .hero {
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+
+            .hero-content {
+                padding: 60px 40px;
+                order: 2;
+            }
+
+            .hero-image {
+                order: 1;
+                padding: 60px 40px 0;
+            }
+
+            .hero-image img {
+                max-height: 50vh;
+            }
+
+            .benefits {
+                padding: 80px 40px;
+            }
+
+            .benefits-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .ingredients {
+                padding: 80px 40px;
+            }
+
+            .ingredients-wrapper {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .how-to-use {
+                padding: 80px 40px;
+            }
+
+            .steps-container {
+                gap: 40px;
+            }
+
+            .audience {
+                padding: 80px 40px;
+            }
+
+            .audience-features {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+
+            .final-cta {
+                padding: 80px 40px;
+            }
+
+            footer {
+                padding: 40px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item {
+                width: 280px;
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="brand-tag english-font">SAMUEL COSMETICS</div>
+            <h1 class="hero-title">
+                <span class="english-font">LIPS PLUMPER</span>
+                שפתיים מלאות. באופן טבעי.
+            </h1>
+            <p class="hero-subtitle">
+                פורמולה מתקדמת המבוססת על רכיבים פעילים <strong>בריאותיים ואנטי-אייג'ינג</strong> — ללא צריבה, ללא טריקים זולים, רק תוצאות אמיתיות.
+            </p>
+            <div class="price-tag">
+                <span class="price">₪139</span>
+                <span class="price-note">כולל מע"מ</span>
+            </div>
+            <button class="cta-button">
+                הוסיפי לסל
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+            </button>
+        </div>
+        <div class="hero-image">
+            <img src="product-1.png" alt="SAMUEL Lips Plumper">
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="section-header">
+            <div class="section-tag english-font">BENEFITS</div>
+            <h2 class="section-title">מה הוא עושה?</h2>
+        </div>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                    </svg>
+                </div>
+                <h3 class="benefit-title">נפח טבעי</h3>
+                <p class="benefit-desc">מנפח את השפתיים בצורה טבעית ונראית לעין</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+                    </svg>
+                </div>
+                <h3 class="benefit-title">החלקת קמטוטים</h3>
+                <p class="benefit-desc">מטפל בקמטוטים עדינים סביב השפתיים</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+                    </svg>
+                </div>
+                <h3 class="benefit-title">לחות עמוקה</h3>
+                <p class="benefit-desc">מעניק לחות עומק והזנה לאורך זמן</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                    </svg>
+                </div>
+                <h3 class="benefit-title">קווי מתאר מודגשים</h3>
+                <p class="benefit-desc">מבליט ומחדד את קווי השפה</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <h3 class="benefit-title">שימוש יומיומי</h3>
+                <p class="benefit-desc">מתאים לכל יום, גם כבסיס לשפתון</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery">
+        <div class="gallery-track">
+            <div class="gallery-item"><img src="product-1.png" alt="Product 1"></div>
+            <div class="gallery-item"><img src="product-2.png" alt="Product 2"></div>
+            <div class="gallery-item"><img src="product-3.png" alt="Product 3"></div>
+            <div class="gallery-item"><img src="product-4.png" alt="Product 4"></div>
+            <div class="gallery-item"><img src="product-5.png" alt="Product 5"></div>
+            <!-- Duplicate for seamless scroll -->
+            <div class="gallery-item"><img src="product-1.png" alt="Product 1"></div>
+            <div class="gallery-item"><img src="product-2.png" alt="Product 2"></div>
+            <div class="gallery-item"><img src="product-3.png" alt="Product 3"></div>
+            <div class="gallery-item"><img src="product-4.png" alt="Product 4"></div>
+            <div class="gallery-item"><img src="product-5.png" alt="Product 5"></div>
+        </div>
+    </section>
+
+    <!-- Ingredients Section -->
+    <section class="ingredients">
+        <div class="ingredients-wrapper">
+            <div class="ingredients-content">
+                <div class="section-tag english-font">FORMULA</div>
+                <h2>פורמולה מתקדמת לתוצאות אמיתיות</h2>
+                <p>
+                    רכיבים פעילים בריאותיים ואנטי-אייג'ינג הפועלים גם למראה מיידי וגם לשיפור עומק הלחות, המיצוק והאלסטיות של עור השפתיים לאורך זמן.
+                </p>
+                <div class="ingredient-tags">
+                    <div class="ingredient-tag">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                        </svg>
+                        חמאת שיאה
+                    </div>
+                    <div class="ingredient-tag">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                        </svg>
+                        חומצה היאלורונית
+                    </div>
+                    <div class="ingredient-tag">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                        </svg>
+                        פנתנול
+                    </div>
+                    <div class="ingredient-tag">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                        </svg>
+                        ויטמין E
+                    </div>
+                    <div class="ingredient-tag">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                        </svg>
+                        ניאצינאמיד
+                    </div>
+                    <div class="ingredient-tag">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                        </svg>
+                        שמן אובליפיחה
+                    </div>
+                </div>
+            </div>
+            <div class="ingredients-visual">
+                <img src="product-4.png" alt="Natural Ingredients">
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Use -->
+    <section class="how-to-use">
+        <div class="section-header">
+            <div class="section-tag english-font">HOW TO USE</div>
+            <h2 class="section-title">הוראות שימוש</h2>
+        </div>
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-number english-font">01</div>
+                <div class="step-content">
+                    <div class="step-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 9.75l4.5 4.5m0-4.5l-4.5 4.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="step-title">נקי</h3>
+                    <p class="step-desc">וודאי שהשפתיים נקיות ויבשות</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number english-font">02</div>
+                <div class="step-content">
+                    <div class="step-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42" />
+                        </svg>
+                    </div>
+                    <h3 class="step-title">מרחי</h3>
+                    <p class="step-desc">מרחי שכבה דקה על כל השפתיים</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number english-font">03</div>
+                <div class="step-content">
+                    <div class="step-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="step-title">המתיני</h3>
+                    <p class="step-desc">המתיני לספיגה מלאה לפני איפור</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Target Audience -->
+    <section class="audience">
+        <div class="audience-content">
+            <div class="section-tag english-font">FOR YOU</div>
+            <h2>למי הוא מתאים?</h2>
+            <p style="font-size: 18px; color: #666; margin-bottom: 40px; font-weight: 300;">
+                לכל אחת שמבקשת שפתיים מלאות, חלקות ובריאות — בלי הרגשה צורבת, בלי טריקים, ועם הרבה סטייל.
+            </p>
+            <div class="audience-features">
+                <div class="audience-feature">
+                    <div class="check-circle">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                        </svg>
+                    </div>
+                    ללא צריבה
+                </div>
+                <div class="audience-feature">
+                    <div class="check-circle">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                        </svg>
+                    </div>
+                    תוצאות טבעיות
+                </div>
+                <div class="audience-feature">
+                    <div class="check-circle">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                        </svg>
+                    </div>
+                    לשימוש יומיומי
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="final-cta-content">
+            <h2>מוכנה לשפתיים שתמיד חלמת עליהן?</h2>
+            <p>הצטרפי לאלפי נשים שכבר גילו את ההבדל</p>
+            <button class="cta-button-light">
+                לרכישה עכשיו — ₪139
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px;">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+            המוצר נבדק ונרשם בפנקס התמרוקים על פי תקנות משרד הבריאות
+        </div>
+    </footer>
+
+</body>
+</html>
